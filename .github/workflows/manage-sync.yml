@@ -46,7 +46,7 @@ on:
         description: '新来源（可选）：留空保留；作者/仓库或 GitHub 链接 / APT HTTPS 目录，必须同 PackageID'
         required: false
         type: string
-      # 插件分组：自己源中显示的分类，例如 工具、美化；添加必填，修改留空保留。
+      # 插件分类：留空保留原值（自动判断）；填写则固定该分类。
       section:
         description: '新分类（可选）：留空保留；修改至少填写来源或分类之一'
         required: false
