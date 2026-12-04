@@ -87,9 +87,8 @@ class UpstreamSyncTest(unittest.TestCase):
         with patch('build_repo.ROOT', self.root):
             build_repo.build(self.root / '_site')
         index = (self.root / '_site/Packages').read_text()
-        # Unregistered packages no longer inherit the upstream Section: the build infers one.
         for name, section in [('org.example.first', '乌龙'), ('org.example.second', '工具'),
-                              ('wiki.qaq.fila', '工具')]:
+                              ('wiki.qaq.fila', 'Development')]:
             for block in index.split('\n\n'):
                 if block.startswith(f'Package: {name}\n'):
                     self.assertIn(f'\nSection: {section}\n', block + '\n')

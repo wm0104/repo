@@ -21,9 +21,9 @@ on:
         description: '插件名称关键词 / PackageID / 候选码（可选，唯一匹配才添加；多匹配列码停止）'
         required: false
         type: string
-      # 插件分类：留空由构建按插件描述自动判断；填写则固定该分类。
+      # 插件分组：自己源中显示的分类，例如 工具、美化；添加必填，修改留空保留。
       section:
-        description: '分类（可选，留空自动判断；名称留空只查找时分类也留空）'
+        description: '分类（添加必填；名称留空只查找时分类也留空）'
         required: false
         type: string
 

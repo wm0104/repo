@@ -3,75 +3,75 @@
     {
       "repo": "owngoal-dev/Apelin",
       "packages": {
-        "wiki.qaq.apelin.agent-tools.assembler": "",
-        "wiki.qaq.apelin.agent-tools.disassembler": "",
-        "wiki.qaq.apelin.dev.app": "",
-        "wiki.qaq.apelin.dev.cli": "",
-        "wiki.qaq.apelin.dev.preferences": "",
-        "wiki.qaq.apelin.dev.tweak": ""
+        "wiki.qaq.apelin.agent-tools.assembler": "乌龙",
+        "wiki.qaq.apelin.agent-tools.disassembler": "乌龙",
+        "wiki.qaq.apelin.dev.app": "乌龙",
+        "wiki.qaq.apelin.dev.cli": "乌龙",
+        "wiki.qaq.apelin.dev.preferences": "乌龙",
+        "wiki.qaq.apelin.dev.tweak": "乌龙"
       }
     },
     {
       "repo": "https://trollstorex.github.io/repo/",
       "packages": {
-        "com.susu.fuckwechatadss": "",
-        "com.25mao.wcplugins.rootlesss": ""
+        "com.susu.fuckwechatadss": "微信插件",
+        "com.25mao.wcplugins.rootlesss": "微信插件"
       },
       "type": "apt"
     },
     {
       "repo": "https://apt.htv123.com/",
       "packages": {
-        "com.xybp888.callassist16.dopamine.roothide": ""
+        "com.xybp888.callassist16.dopamine.roothide": "系统增强"
       },
       "type": "apt"
     },
     {
       "repo": "https://rootless.zq666.eu.org/",
       "packages": {
-        "cn.zqbb.disupdateapp": "",
-        "cn.zqbb.hello.keyboardport": "",
-        "cn.zqbb.holdcpu": "",
-        "cn.zqbb.fix120hz": "",
-        "cn.zqbb.hello.jailport": ""
+        "cn.zqbb.disupdateapp": "zqbb",
+        "cn.zqbb.hello.keyboardport": "zqbb",
+        "cn.zqbb.holdcpu": "zqbb",
+        "cn.zqbb.fix120hz": "zqbb",
+        "cn.zqbb.hello.jailport": "zqbb"
       },
       "type": "apt"
     },
     {
       "repo": "owngoal-dev/iGhostVT",
       "packages": {
-        "wiki.qaq.ighostvt": ""
+        "wiki.qaq.ighostvt": "乌龙"
       }
     },
     {
       "repo": "wm0104/RepoPocket",
       "packages": {
-        "com.wm0104.repopocket": ""
+        "com.wm0104.repopocket": "Codex"
       }
     },
     {
       "repo": "https://xiangfeidexiaohuo.github.io/",
       "packages": {
-        "com.dao.prefnest": ""
+        "com.dao.prefnest": "工具"
       },
       "type": "apt"
     },
     {
       "repo": "wm0104/Apelin",
       "packages": {
-        "wiki.qaq.apelin": ""
+        "wiki.qaq.apelin": "乌龙"
       }
     },
     {
       "repo": "wm0104/Sileo-roothide",
       "packages": {
-        "org.coolstar.sileo": ""
+        "org.coolstar.sileo": "包管理器"
       }
     },
     {
       "repo": "wm0104/irisin",
       "packages": {
-        "wiki.qaq.irisin": ""
+        "wiki.qaq.irisin": "包管理器"
       }
     }
   ],

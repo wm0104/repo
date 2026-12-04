@@ -15,8 +15,6 @@ import subprocess
 import sys
 import urllib.parse
 
-from classify_section import classify
-
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Existing upstream packages only. Never silently accept new incomplete packages.
 LEGACY_MISSING = {
@@ -65,8 +63,7 @@ def validate_sections(sections):
     for package, section in sections.items():
         if not isinstance(package, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9+.-]+', package):
             raise ValueError(f'upstreams.json: invalid Package {package!r}')
-        # An empty Section means "let the build decide"; a value pins the package.
-        if not isinstance(section, str) or any(ord(c) < 32 for c in section):
+        if not isinstance(section, str) or not section.strip() or any(ord(c) < 32 for c in section):
             raise ValueError(f'upstreams.json: invalid Section for {package}')
 
 
@@ -118,18 +115,9 @@ def load_sections(root):
     manual = json.loads(path.read_text(encoding='utf-8')).get('manual_sections', {}) if path.exists() else {}
     validate_sections(manual)
     for package, section in manual.items():
-        # An empty stored Section means "auto", so an override is not a conflict.
-        if sections.get(package) and sections[package] != section:
+        if package in sections and sections[package] != section:
             raise ValueError(f'分组与批量配置冲突: {package}')
     return {**sections, **manual}
-
-
-def resolve_section(package, fields, sections):
-    """Return ``(section, reason)``: pinned value first, inferred section otherwise."""
-    pinned = sections.get(package)
-    if pinned:
-        return pinned, 'upstreams.json'
-    return classify(fields)
 
 
 def build(output):
@@ -233,7 +221,6 @@ def build(output):
     print(result.stderr, file=sys.stderr, end='')
     # Compute hashes with Python for identical results across host toolchains.
     blocks = []
-    chosen = {}
     for block in result.stdout.strip().split('\n\n'):
         record = parse(block)
         file = output / record['Filename']
@@ -252,22 +239,13 @@ def build(output):
             if (assets / 'description.json').is_file() and (assets / 'icon.png').is_file():
                 lines = [line for line in lines if not line.lower().startswith('icon:')]
                 lines.append(f'Icon: https://wm0104.github.io/repo/depictions/{record["Package"]}/icon.png')
-        section, reason = resolve_section(record['Package'], record, sections)
-        chosen[record['Package']] = section
-        print(f'SECTION {record["Package"]} -> {section} ({reason})', file=sys.stderr)
-        if record.get('Section') != section:
+        section = sections.get(record['Package'])
+        if section is not None and record.get('Section') != section:
             lines = [line for line in lines if not line.lower().startswith('section:')]
             lines.append(f'Section: {section}')
         for field, algorithm in [('MD5sum', 'md5'), ('SHA1', 'sha1'), ('SHA256', 'sha256')]:
             lines.append(f'{field}: {hashlib.new(algorithm, content).hexdigest()}')
         blocks.append('\n'.join(lines))
-    counts = {}
-    for section in chosen.values():
-        counts[section] = counts.get(section, 0) + 1
-    print('SECTIONS ' + ', '.join(f'{name} {count}' for name, count in sorted(counts.items())), file=sys.stderr)
-    unmatched = sorted(package for package, section in chosen.items() if section == '其他')
-    if unmatched:
-        print('WARNING: 未匹配分类的包: ' + ', '.join(unmatched), file=sys.stderr)
     data = ('\n\n'.join(blocks) + '\n\n').encode()
     if len(blocks) != len(packages):
         raise ValueError('Index/package count mismatch')

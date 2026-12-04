@@ -66,7 +66,9 @@ def workflow_inputs(data):
         repo = engine.normalize_source(repo, source_type)
         action = 'add' if packages else 'search'
         if action == 'search' and section:
-            raise ValueError('名称留空时仅查找候选，请将分类留空')
+            raise ValueError('名称留空时仅查找候选，请将分类留空；添加时再填写分类')
+        if action == 'add' and not section:
+            raise ValueError('添加插件请填写分类')
     else:
         label = fields['SAVED_PACKAGE']
         if entry == 'update':
